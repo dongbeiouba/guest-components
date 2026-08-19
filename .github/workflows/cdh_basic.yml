@@ -73,8 +73,10 @@ jobs:
         run: cargo fmt -p kms -p confidential-data-hub -- --check
 
       - name: Run rust lint check
-        run: cargo clippy -p kms -p confidential-data-hub -- -D warnings
+        run: |
+          cargo clippy -p kms -p confidential-data-hub -- -D warnings
+          cargo clippy -p confidential-data-hub --features geesefs -- -D warnings
 
       - name: Run cargo test
         run: |
-          sudo -E PATH=$PATH -s RUST_LOG=warn cargo test --features kbs,aliyun,bin -p kms -p confidential-data-hub -- --nocapture
+          sudo -E PATH=$PATH -s RUST_LOG=warn cargo test --features kbs,aliyun,geesefs,bin -p kms -p confidential-data-hub -- --nocapture

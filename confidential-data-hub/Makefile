@@ -32,6 +32,8 @@ else
 endif
 # Enable the `kbs` cargo feature (cc_kbc / CoCo KBS). offline_fs_kbc is always built.
 ENABLE_KBS ?= true
+# Enable the `geesefs` cargo feature (secure mount of S3 API compatible buckets).
+ENABLE_GEESEFS ?= false
 KMS_PROVIDER ?= aliyun
 DESTDIR ?= $(PREFIX)/bin
 RUSTFLAGS_ARGS ?=
@@ -57,6 +59,10 @@ ifeq ($(ENABLE_KBS), true)
     features += kbs
 endif
 
+ifeq ($(ENABLE_GEESEFS), true)
+    features += geesefs
+endif
+
 ifneq ($(KMS_PROVIDER), none)
     features += $(KMS_PROVIDER)
 endif
@@ -67,7 +73,7 @@ ifeq ($(LIBC), musl)
     endif
     MUSL_ADD := $(shell rustup target add ${ARCH}-unknown-linux-musl)
     ifeq ($(DEBIANOS), true)
-        MUSL_INSTALL := $(shell sudo apt-get install -y musl-tools) 
+        MUSL_INSTALL := $(shell sudo apt-get install -y musl-tools)
     endif
 endif
 
@@ -108,7 +114,7 @@ build:
 
 TARGET := $(TARGET_DIR)/$(BIN_NAME)
 
-install: 
+install:
 	install -D -m0755 $(TARGET) $(DESTDIR)/$(BIN_NAME)
 
 uninstall:
@@ -119,5 +125,5 @@ clean:
 
 help:
 	@echo "==========================Help========================================="
-	@echo "build: make [DEBUG=1] [LIBC=(musl)] [ARCH=(x86_64/s390x/ppc64le)] [ENABLE_KBS=(true/false)] [KMS_PROVIDER=aliyun/aws/ehsm] [RPC=(ttrpc/grpc)]"
+	@echo "build: make [DEBUG=1] [LIBC=(musl)] [ARCH=(x86_64/s390x/ppc64le)] [ENABLE_KBS=(true/false)] [ENABLE_GEESEFS=(true/false)] [KMS_PROVIDER=aliyun/aws/ehsm] [RPC=(ttrpc/grpc)]"
 	@echo "install: make install [DESTDIR=/path/to/target] [LIBC=(musl)]"

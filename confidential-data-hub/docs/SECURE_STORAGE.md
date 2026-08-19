@@ -63,6 +63,36 @@ flowchart LR
 
 For more details, please refer to [the guide](use-cases/secure-mount-with-aliyun-oss.md).
 
+### S3 (GeeseFS)
+
+[GeeseFS](https://github.com/yandex-cloud/geesefs) is a FUSE client for S3 API compatible
+object storage services, e.g. AWS S3, Ceph RGW, MinIO or Yandex Object Storage.
+
+The [plugin](../hub/src/storage/volume_type/geesefs) provides the same two modes as the
+Aliyun OSS one, selected by the `encrypted` field of the `secure_mount()` request: the bucket
+is either mounted directly at the target path, or it holds a gocryptfs filesystem that is
+mounted on an intermediate directory and decrypted to the target path.
+
+```mermaid
+flowchart LR
+    Bucket -- geesefs mount ----> Temp_Path
+    subgraph S3 Service
+        Bucket
+    end
+    subgraph TEE Guest
+        Temp_Path -- decrypt and mount --> Target_Path
+        Temp_Path <.-> Gocryptfs
+        Gocryptfs <.-> Target_Path
+    end
+```
+
+The credentials of the bucket are sealed secrets that are unsealed inside the guest, and the
+connection to the S3 service is terminated inside the guest, so the untrusted host sees
+neither the credentials nor the plaintext of the data. This requires a TLS (`https://`)
+endpoint. The plugin is gated behind the non-default `geesefs` feature.
+
+For more details, please refer to [the guide](use-cases/secure-mount-with-s3-geesefs.md).
+
 ### Block Device
 
 The [plugin](../hub/src/storage/volume_type/blockdevice) provides ways to encrypt a block device and mount it to a specific mount point.
