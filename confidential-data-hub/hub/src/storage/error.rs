@@ -18,6 +18,7 @@ pub enum Error {
     #[error("Error when mounting Block device: {0}")]
     BlockDeviceError(#[from] volume_type::blockdevice::error::BlockDeviceError),
 
+    #[cfg(feature = "geesefs")]
     #[error("Error when mounting S3 with geesefs: {0}")]
     GeesefsError(#[from] volume_type::geesefs::error::GeesefsError),
 

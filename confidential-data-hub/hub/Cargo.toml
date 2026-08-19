@@ -106,6 +106,9 @@ kbs = ["kms/kbs"]
 # support eHSM stacks (KMS, ...)
 ehsm = []
 
+# support mounting S3 API compatible buckets with geesefs inside the guest
+geesefs = []
+
 # Binary RPC type
 bin = ["clap", "shadow-rs", "tracing-subscriber"]
 ttrpc = ["dep:ttrpc", "tokio/signal", "protos/ttrpc"]

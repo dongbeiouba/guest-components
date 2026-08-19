@@ -16,6 +16,8 @@ Users should prepare the following
 - An S3 bucket `<bucket>` and its endpoint `<endpoint>`, plus an access key id / secret access key pair
 - `geesefs` installed into `/usr/local/bin` of the guest rootfs, and `gocryptfs` as well if client-side encryption is used
 - A guest with `/dev/fuse` available and `CONFIG_FUSE_FS` enabled in the guest kernel
+- A CDH built with the `geesefs` feature, which is not enabled by default to keep the plugin
+  out of the TCB of guests that do not use it, e.g. `cargo build -p confidential-data-hub --features geesefs`
 
 If the data in the bucket should be client-side encrypted, follow the [gocryptfs part of
 the Aliyun OSS guide](secure-mount-with-aliyun-oss.md#create-the-gocryptfs-and-upload-to-the-oss-storage)

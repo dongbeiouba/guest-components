@@ -89,7 +89,7 @@ flowchart LR
 The credentials of the bucket are sealed secrets that are unsealed inside the guest, and the
 connection to the S3 service is terminated inside the guest, so the untrusted host sees
 neither the credentials nor the plaintext of the data. This requires a TLS (`https://`)
-endpoint.
+endpoint. The plugin is gated behind the non-default `geesefs` feature.
 
 For more details, please refer to [the guide](use-cases/secure-mount-with-s3-geesefs.md).
 
