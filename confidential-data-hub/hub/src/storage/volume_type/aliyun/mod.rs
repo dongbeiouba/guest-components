@@ -17,12 +17,11 @@ use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     process::Command,
 };
-use tracing::{debug, error};
+use tracing::error;
 
-use crate::secret;
 use error::{AliyunError, Result};
 
-use super::SecureMount;
+use super::{get_plaintext_secret, SecureMount};
 
 /// Name of the file that contains ossfs password
 const OSSFS_PASSWD_FILE: &str = "ossfs_passwd";
@@ -63,17 +62,6 @@ struct OssParameters {
 }
 
 pub(crate) struct Oss;
-
-async fn get_plaintext_secret(secret: &str) -> anyhow::Result<String> {
-    if secret.starts_with("sealed.") {
-        debug!("detected sealed secret");
-        let unsealed = secret::unseal_secret(secret.as_bytes()).await?;
-
-        String::from_utf8(unsealed).context("convert to String failed")
-    } else {
-        Ok(secret.into())
-    }
-}
 
 async fn create_random_dir() -> anyhow::Result<String> {
     const NAME_LENGTH: usize = 10;
